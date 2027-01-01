@@ -1,0 +1,87 @@
+/* The crane and Work overlap by one viewport. The real Work anchor is
+   exactly where the hoist releases. There is no cloned Fold hero. */
+.exhibition-track{--run:152svh;--stage:max(100svh,720px,calc(min(51.48vw,80svh,980px) * .9732 + 19.5svh + 122px));position:relative;overflow:clip;background:#fff;isolation:isolate}
+.exhibition-track #freelance.freelance-section{height:calc(var(--stage) + var(--run));padding:0;background:#fff}
+.exhibition-track #freelance .freelance-inner{position:sticky;top:calc(100svh - var(--stage));min-height:0;height:var(--stage);overflow:visible}
+.exhibition-track #work{margin-top:-100svh}
+.exhibition-track .flight-crane{left:-15%}
+.exhibition-track .crane-rig{transform:translate3d(0,var(--rig-y,0px),0)}
+.exhibition-track :is(.practice-copy,.tower-lead){opacity:var(--legibility,1)}
+.exhibition-track :is(.freelance-bottom,.freelance-services){opacity:var(--service-vis,1)}
+.exhibition-track #freelance .service-label{flex-shrink:0}
+#work .coupling{position:absolute;inset:0 0 auto;height:2px;background:#ed160d;z-index:3;pointer-events:none;visibility:hidden}
+#work .hoist-drawing{display:block;position:absolute;left:var(--eye-x,72%);top:0;transform:translateX(-50%);overflow:visible}
+
+#work{background:transparent;position:relative;isolation:isolate;color:#fff;font-family:"DM Sans Variable",sans-serif}
+.work-ruler{position:absolute;top:0;width:1px;height:100svh;pointer-events:none;visibility:hidden}
+.work-surface{position:relative;background:#0d0c10}
+.work-stack{
+  --rest:clamp(78px,calc(50svh - 19.6vw),16svh);
+  display:flex;flex-direction:column;gap:7svh;padding:var(--rest) 4vw max(7svh,4vw,100svh - var(--rest) - var(--card-height,40vw))
+}
+.project-card{
+  display:grid;grid-template-columns:62% minmax(0,1fr);align-items:center;
+  position:sticky;top:var(--rest);min-height:var(--card-height);background:var(--card);color:var(--ink);
+  border-radius:1.6vw;padding:1.2vw;box-shadow:0 -10px 40px #0003;
+  letter-spacing:-.035em;scroll-margin-top:var(--rest)
+}
+.work-stack[data-flow] .project-card{position:relative;top:0}
+.card-art{width:100%;aspect-ratio:758/502;display:block;border-radius:.85vw;overflow:hidden}
+.card-art:enabled{cursor:zoom-in}
+.card-art img{display:block;width:100%;height:auto}
+.card-copy{min-width:0;padding:2vw 2.7vw 2vw 3.4vw}
+.signature{height:3vw;display:flex;align-items:center;gap:.24vw;color:var(--accent);margin-bottom:2vw}
+.signature i{display:block;background:currentColor;width:.6vw;transform:skew(-22deg)}
+:is([data-project=pulse],[data-project=assembly]) .signature i{transform:none;width:.27vw;border-radius:10px}
+[data-project=orbit] .signature i{border:2px solid;border-radius:50%;height:1.9vw!important;width:3.4vw;transform:rotate(-32deg);background:none;margin-right:-3.64vw}
+[data-project=orbit] .signature i+i{transform:rotate(32deg)}
+.card-copy h2{font:700 5.55vw/1.02 "DM Sans Variable",sans-serif;letter-spacing:-.075em;white-space:nowrap}
+.card-copy .period,.card-copy strong{color:var(--accent)}
+.card-copy p{font-size:clamp(16px,1.5vw,32px);line-height:1.45;margin:1.4vw 0 2.4vw;max-width:30ch}
+.card-copy p span{display:inline-block;white-space:pre}
+.card-open,.homepage-viewer button{
+  min-height:44px;padding:.9em 1.55em;font:700 clamp(15px,1.08vw,22px)/1.15 "DM Sans Variable",sans-serif;
+  letter-spacing:-.02em;background:var(--ink);color:var(--card);border-radius:4em
+}
+#work .project-card button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@media(hover:hover){.card-open:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:no-preference){
+  .work-stack:not([data-flow]) .project-card[data-waiting][data-seen=false]:not(:focus-within) .card-copy{opacity:0}
+  [data-seen=true] .signature,[data-seen=true] .card-copy p span,[data-seen=true] .card-open,[data-seen=true] .period{
+    animation:card-arrive .38s cubic-bezier(.2,.7,.2,1) backwards
+  }
+  [data-seen=true] .card-copy p span{animation-delay:calc(.1s + .021s * var(--n))}
+  [data-seen=true] .card-open{animation-delay:.53s}
+  [data-seen=true] .period{display:inline-block;animation-delay:.22s}
+}
+@keyframes card-arrive{from{opacity:0;transform:translateY(15px);filter:blur(5px)}}
+@media(max-width:800px){
+  .work-stack{--rest:90px}
+  .project-card{display:block;padding:12px;border-radius:20px}
+  .card-art{border-radius:12px}
+  .card-copy{padding:22px 12px}
+  .signature{display:none}
+  .card-copy h2{font-size:42px}
+  .card-copy p{font-size:17px;margin:12px 0 20px;max-width:40ch}
+}
+@media(max-width:760px){
+  .exhibition-track{--stage:max(100svh,918px,calc(587px + min(82vw,34svh)))}
+  .exhibition-track .flight-crane{left:-8%}
+}
+@media(max-height:600px),(min-aspect-ratio:21/10),(prefers-reduced-motion:reduce){
+  .work-stack .project-card{position:relative;top:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .exhibition-track #freelance.freelance-section{height:var(--stage)}
+  .exhibition-track #work{margin-top:0}
+  #work .coupling{display:none}
+  .card-open:hover{transform:none}
+}
+html:has(.homepage-viewer[open]){overflow:hidden}
+.homepage-viewer{
+  padding:0;margin:auto;border:0;background:none;max-width:96vw;
+  width:min(94vw,calc((100dvh - 84px)*1.50996));max-height:100dvh;overscroll-behavior:contain
+}
+.homepage-viewer::backdrop{background:#070609ee}
+.homepage-viewer img{width:100%;height:auto;display:block;border-radius:10px}
+.homepage-viewer button{display:block;margin:12px auto 0;background:white;color:#111;padding:.7em 1.6em}

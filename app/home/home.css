@@ -1,0 +1,46 @@
+.home-main{background:#080808}
+#home{
+  position:relative;overflow:clip;isolation:isolate;height:100svh;
+  background:#fa0201;color:white;font-family:"DM Sans Variable",sans-serif
+}
+.hero-portrait{
+  position:absolute;bottom:0;left:50%;height:86%;aspect-ratio:1.5;
+  transform:translate3d(-50%,var(--photo-y,0px),0);pointer-events:none;
+  mask-image:linear-gradient(transparent,#000 7%),linear-gradient(90deg,transparent,#000 12% 88%,transparent);
+  mask-composite:intersect
+}
+.hero-portrait img{display:block;width:100%;height:100%;object-fit:contain}
+#home h1{position:absolute;bottom:0;left:2%;width:96%;height:min(20vw,34svh);overflow:clip}
+.laxman-type{display:block;width:100%;height:100%;fill:currentColor;font:700 275px "DM Sans Variable",sans-serif;letter-spacing:-15px}
+.hero-statement{
+  position:absolute;top:27%;left:3%;font-size:clamp(15px,1.52vw,32px);
+  font-weight:400;line-height:1.37;letter-spacing:-.025em
+}
+.hero-statement>span{display:block}
+.hero-statement>span>span{display:inline-block;white-space:pre}
+@media(max-aspect-ratio:6/5),(max-width:800px) and (orientation:portrait){
+  .hero-portrait{height:min(68%,140vw)}
+  #home h1{height:23vw;bottom:2vw}
+  .hero-statement{top:max(13svh,82px);left:5%;width:90%;font-size:clamp(14px,4.4vw,min(2.85svh,24px))}
+}
+@media(max-width:600px){
+  .hero-statement>span{display:contents}
+  .hero-statement{font-size:clamp(14px,4.4vw,2.65svh);max-width:20em;line-height:1.32}
+}
+@media(max-height:660px) and (orientation:portrait){
+  .hero-statement{top:74px;font-size:clamp(13px,2.5svh,16px)}
+
+}
+@media(orientation:landscape) and (max-height:600px){
+  .hero-portrait{height:80%}
+  .hero-statement{top:25%;font-size:clamp(12px,1.8vw,16px);max-width:29vw}
+  .hero-statement>span{display:contents}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-portrait img{animation:settle-portrait .72s var(--ease) both;transform-origin:center bottom}
+  #home h1 .laxman-type{animation:rise-name .65s .1s var(--ease) both}
+  .hero-statement>span>span{animation:arrive-copy .42s calc(.29s + var(--order)*.018s) var(--ease) both}
+}
+@keyframes settle-portrait{from{transform:translateY(2.5%) scale(1.025)}}
+@keyframes rise-name{from{transform:translateY(101%)}}
+@keyframes arrive-copy{from{opacity:0;transform:translateY(.48em)}}

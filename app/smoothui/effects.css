@@ -1,0 +1,49 @@
+/* SmoothUI registry bindings for this project's plain CSS build. */
+body .sr-only{
+  position:absolute!important;clip-path:inset(50%);width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden;white-space:nowrap;border:0
+}
+.toolbox-heading .dark-type,.toolbox-heading .dark-type span,.freelance-heading .dark-type,.freelance-heading .dark-type span{color:inherit;-webkit-text-stroke-color:currentColor}
+.play-title .depth-type,.play-title .depth-type span{padding:0;background:none;color:#fff6e4;font:inherit;letter-spacing:inherit;-webkit-text-stroke:.016em currentColor}
+.freelance-heading .inline-block{display:inline-block;max-width:100%}
+html[data-scheme=light] #testimonials .kind-title{color:#191611}
+.studio-pass canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .scheme-control{grid-template:100%/100%;border-radius:50%;display:grid;place-items:center}
+header .scheme-control button{width:100%;height:100%;transition:transform .15s ease-out}
+header .scheme-control button:active{transform:scale(.97)}
+header .scheme-control button:focus-visible{outline:3px solid #ff783f;outline-offset:2px}
+header .scheme-control svg{display:block;width:24px;height:24px;transition:color .3s}
+
+.contact-submit>.inline-flex,.contact-email-line button>.inline-flex{display:inline-flex;align-items:center;justify-content:center;gap:inherit}
+.contact-email-line button .size-5{display:grid;position:relative;width:20px;height:20px}
+.contact-email-line button .absolute{display:grid;place-items:center;position:absolute;inset:0}
+.contact-email-line button .absolute svg{width:18px;height:18px}
+.contact-email-line button.text-green-ink{color:#57b886}
+.contact-email-line button.text-destructive-ink{color:#ea525e}
+
+@media(prefers-reduced-motion:no-preference){
+  .contact-email-line .lucide-loader-circle{animation:copy-spin 1s linear infinite}
+}
+@keyframes copy-spin{to{transform:rotate(360deg)}}
+
+/* Registry neutrals and the portfolio's print palette for both pass faces. */
+.studio-pass{
+  --color-smooth-50:oklch(.985 0 0);--color-smooth-400:oklch(.865 0 0);
+  --color-smooth-500:oklch(.81 0 0);--color-smooth-1000:oklch(.16 0 0);
+  --color-brand:#ff752b;--color-card:#fffaf0;--color-foreground:#121211;
+  position:relative;isolation:isolate;width:100%;height:clamp(470px,79svh,900px);
+  overflow:hidden;align-self:start;margin-top:calc(-1 * clamp(96px,12svh,140px))
+}
+.studio-pass [hidden]{display:none!important}
+.studio-pass .static-pass{position:absolute;inset:0;display:grid;place-items:center;padding-top:74px}
+.studio-pass>div[aria-hidden=true]{position:absolute;inset:0;pointer-events:none}
+.studio-pass [data-pendulum-card]{position:absolute;left:0;top:0;touch-action:none;cursor:grab;transition:none;border-radius:13px}
+.studio-pass [data-pendulum-card]:active{cursor:grabbing}
+@media(max-width:840px){
+  .studio-pass{height:clamp(420px,125vw,595px);margin:0 auto}
+  .studio-pass .static-pass{padding-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+  header .scheme-control button:active{transform:none}
+  header .scheme-control svg{transition:none}
+}
