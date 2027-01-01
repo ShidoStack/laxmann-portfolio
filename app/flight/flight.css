@@ -71,8 +71,8 @@
 .quote-close{right:2%;bottom:6%;transform:rotate(180deg)}
 #testimonials .kind-card{background:#fff6e4;color:#171511;border:1px solid #efe6d5}
 #testimonials .kind-quote,#testimonials .kind-person-copy b{color:inherit}
-#testimonials :is(.kind-project,.kind-person-copy small){color:#5a5347}
-#testimonials :is(.kind-person){border-color:#16141333}
+#testimonials :is(.kind-project,.kind-sample-tag,.kind-person-copy small){color:#5a5347}
+#testimonials :is(.kind-sample-tag,.kind-person){border-color:#16141333}
 #testimonials .kind-mark{color:#d85608}
 #testimonials[data-away] .kind-track{animation-play-state:paused}
 #testimonials .kind-controls{margin-top:4px;justify-content:center}
@@ -97,4 +97,3 @@
 }
 
 #toolbox.toolbox-section{margin-top:-3svh}
-#testimonials.kind-section:not(:has(.kind-rows)){min-height:0;padding-block:clamp(84px,11svh,134px) 34px}

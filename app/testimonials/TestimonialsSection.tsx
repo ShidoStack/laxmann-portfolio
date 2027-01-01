@@ -7,7 +7,9 @@ import {Signal} from "../flight/Signal";
 import Image from "next/image";
 import {testimonials,type Testimonial} from "./testimonials-data";
 
-const rows=[testimonials.filter((_,index)=>index%2===0),testimonials.filter((_,index)=>index%2===1)];
+const rows:Testimonial[][]=[[],[]];
+testimonials.forEach((item,index)=>rows[index%2].push(item));
+
 export function TestimonialsSection(){
   const section=useRef<HTMLElement>(null);
   const drag=useRef<{pointer:number;x:number}|null>(null);
@@ -66,7 +68,10 @@ export function TestimonialsSection(){
   const clearGlow=(event:React.PointerEvent<HTMLElement>)=>event.currentTarget.style.setProperty("--gloss-opacity","0");
 
   const renderCards=(items:readonly Testimonial[],duplicate=false)=>items.map(item=><article className="kind-card" key={`${duplicate?"copy-":""}${item.id}`} role="listitem" onPointerMove={pointerGlow} onPointerLeave={clearGlow}>
-    <div className="kind-card-top"><span className="kind-project">{item.project}</span></div>
+    <div className="kind-card-top">
+      {item.sample&&<span className="kind-sample-tag">SAMPLE</span>}
+      <span className="kind-project">{item.project}</span>
+    </div>
     <p className="kind-quote">“{item.quote}”</p>
     <div className="kind-person"><span className="kind-avatar" aria-hidden="true">{item.initials}</span><span className="kind-person-copy"><b>{item.name}</b><small>{item.role}</small></span><span className="kind-mark" aria-hidden="true">✳</span></div>
   </article>);
@@ -77,19 +82,19 @@ export function TestimonialsSection(){
       <Image className="quote-close" src="/flight/quote.webp" width={668} height={580} alt="" unoptimized/>
       <p className="kind-eyebrow"><span/>A SMALL NOTE FROM THE WORK</p>
       <h2 className="kind-title" id="kind-title"><PerWordCrossfade triggerOnView stagger={150}>Kind words</PerWordCrossfade></h2>
-      {!!testimonials.length&&<p className="kind-support"><SoftBlurIn triggerOnView stagger={6}>A few words from the people behind the projects.</SoftBlurIn></p>}
+      <p className="kind-support"><SoftBlurIn triggerOnView stagger={6}>A few words from the people behind the projects.</SoftBlurIn></p>
     </div>
 
-    {!!testimonials.length&&<div className="kind-rows" role="group" aria-label="Testimonial carousels">
+    <div className="kind-rows" role="group" aria-label="Testimonial carousels">
       {rows.map((items,index)=><div key={index} className={`kind-lane kind-lane-${index+1}`} role="group" aria-label={`Testimonials row ${index+1}`} tabIndex={0} onKeyDown={moveByKeyboard} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
         <div className="kind-track">
           <div className="kind-set" role="list" aria-label={`Row ${index+1}`}>{renderCards(items)}</div>
           <div className="kind-set" role="list" aria-hidden="true">{renderCards(items,true)}</div>
         </div>
       </div>)}
-    </div>}
+    </div>
 
     <Signal/>
-    {!!testimonials.length&&<div className="kind-controls"><span className="kind-control-note">DRAG TO EXPLORE &nbsp;·&nbsp; ARROW KEYS NUDGE THE ROW</span></div>}
+    <div className="kind-controls"><span className="kind-control-note">DRAG TO EXPLORE &nbsp;·&nbsp; ARROW KEYS NUDGE THE ROW</span></div>
   </section>;
 }

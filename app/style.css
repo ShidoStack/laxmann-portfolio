@@ -297,12 +297,15 @@ button:disabled{opacity:.42}
 .kind-lane:focus-visible{outline:2px solid #999;outline-offset:-2px}
 .kind-lane-2 .kind-track{animation-direction:reverse;animation-duration:112s}
 .kind-track{display:flex;animation:kind-flow 84s linear infinite;width:max-content;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
+.kind-lane[data-dragging] .kind-track,.kind-lane:focus-visible .kind-track{animation-play-state:paused}
+@media(hover:hover){.kind-lane:hover .kind-track{animation-play-state:paused}}
 .kind-set{display:flex;width:max-content;flex:0 0 auto;align-items:stretch;gap:18px;padding-right:18px}
 .kind-card{position:relative;display:flex;flex:none;width:max(17vw,clamp(300px,23vw,360px));flex-direction:column;justify-content:space-between;min-height:238px;padding:23px 24px 20px;overflow:hidden;border:1px solid #2a2a2a;border-radius:18px;background:linear-gradient(145deg,#151515 0%,#101010 62%,#0d0d0d 100%);color:#ededeb;text-align:left;box-shadow:0 16px 30px #0005;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;outline-offset:-4px}
 .kind-card::before{position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(145deg,#ffffff0a,transparent 30%,transparent 70%,#ffffff04);opacity:.75}
 .kind-card::after{position:absolute;inset:0;content:"";pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--gloss-x,50%) var(--gloss-y,50%),#ffffff13,transparent 48%);opacity:var(--gloss-opacity,0);transition:opacity .3s ease}
 .kind-card:hover,.kind-card:focus-visible{transform:translateY(-5px);border-color:#555;box-shadow:0 22px 42px #0008,0 0 0 1px #ffffff0a inset}
 .kind-card-top,.kind-person{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kind-sample-tag{padding:5px 8px;border:1px solid #ffffff25;border-radius:999px;color:#c8c8c8;font:600 9px var(--mono);letter-spacing:.12em}
 .kind-project{overflow:hidden;color:#8f8f8f;font:500 10px var(--mono);letter-spacing:.025em;text-overflow:ellipsis;white-space:nowrap}
 .kind-quote{position:relative;z-index:1;margin:21px 0 24px;color:#e8e8e6;font:400 clamp(17px,1.35vw,20px)/1.47 "DM Sans Variable",sans-serif;letter-spacing:-.035em}
 .kind-person{justify-content:flex-start;gap:10px;padding-top:15px;border-top:1px solid #ffffff13}
